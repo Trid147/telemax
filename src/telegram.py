@@ -1,5 +1,9 @@
+from telebot import asyncio_helper
 from telebot.async_telebot import AsyncTeleBot
-from src.config import TG_BOT_TOKEN, TG_ADMIN_ID
+from src.config import TG_BOT_TOKEN, TG_ADMIN_ID, PROXY_URL, PROXY_FILE_URL
+
+if PROXY_URL: asyncio_helper.API_URL = PROXY_URL
+if PROXY_FILE_URL: asyncio_helper.FILE_URL = PROXY_FILE_URL
 
 bot = AsyncTeleBot(TG_BOT_TOKEN, parse_mode='HTML')
 

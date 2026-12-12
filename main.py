@@ -16,7 +16,7 @@ async def main():
     except ApiTelegramException as e:
         print(f'[ERROR] Telegram api error: {e}')
 
-    await asyncio.gather(start_watcher(), bot.infinity_polling())
+    await asyncio.gather(start_watcher())
 
 if __name__ == '__main__':
     try:
