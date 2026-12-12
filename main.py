@@ -1,15 +1,10 @@
 #!/usr/bin/env python3
 import asyncio
-import sys
 from telebot.asyncio_helper import ApiTelegramException
-from src.telegram import bot, notify_admin
-from src.browser import run_setup, start_watcher
+from src.telegram import notify_admin
+from src.browser import start_watcher
 
 async def main():
-    if '--setup' in sys.argv:
-        await run_setup()
-        return
-
     print('[STABLE] Starting TELEMAX...')
     try:
         await notify_admin('<b>TELEMAX started!</b>\nListening to incomming messages...')

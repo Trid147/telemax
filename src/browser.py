@@ -25,32 +25,26 @@ DOM_OBSERVER = """
 }
 """
 
-async def run_setup():
-    '''opens visible browser for log into MAX'''
-    print('=== SESSION SETTING MODE ===')
-
-    async with async_playwright() as p:
-        context = await p.chromium.launch_persistent_context(user_data_dir=str(SESSION_DIR), headless=True, viewport={'width': 1280, 'height': 800})
-        page = context.pages[0] if context.pages else await context.new_page()
-        await page.goto(MAX_URL)
-
-        await asyncio.sleep(5)
-        screenshot = await page.screenshot()
-        await send_photo(screenshot, caption='<b>Scan the QR code to connect the bot:</b>')
-
-        await page.wait_for_selector('input, textarea, [contenteditable="true"]', timeout=120000)
-        await context.close()
-        print('[SUCCESS] Session saved!')
-
 async def start_watcher():
     '''background monitoring of web max'''
-    if not SESSION_DIR.exists():
-        print('[ERROR] max_session folder not found. You should firstly run: python main.py --setup')
-        return
-
     async with async_playwright() as p:
-        context = await p.chromium.launch_persistent_context(user_data_dir=str(SESSION_DIR), headless=True, viewport={'width': 1280, 'height': 800})
+        # --no-sandbox and --disable-dev-shm-usage flags made for valid container work
+        context = await p.chromium.launch_persistent_context(user_data_dir=str(SESSION_DIR), headless=True,
+         viewport={'width': 1280, 'height': 800}, args=['--no-sandbox', '--disable-dev-shm-usage'])
         page = context.pages[0] if context.pages else await context.new_page()
+        print(f'[STABLE] Opening {MAX_URL} in the background...')
+        await page.goto(MAX_URL)
+
+        try:
+            await page.wait_for_selector('input, textarea, [contenteditable="true"]', timeout=7500)
+            print('[SUCCESS] Session saved!')
+        except Exception:
+            print('[ERROR] Session not found or expired. Sending QR code...')
+            await asyncio.sleep(3)
+            screenshot = await page.screenshot()
+            await send_photo(screenshot, caption='<b>Scan the QR code to connect the bot:</b>')
+            await page.wait_for_selector('input, textarea, [contenteditable="true"]', timeout=120000)
+            print('[SUCCESS] Session active!')
 
         async def handle_dom(text: str):
             print(f'[DOM] {repr(text[:200])}')
@@ -66,9 +60,6 @@ async def start_watcher():
 
         await page.expose_function('onDomText', handle_dom)
 
-        print(f'[STABLE] Opening {MAX_URL} in the background...')
-        await page.goto(MAX_URL, wait_until='domcontentloaded')
-        await page.wait_for_selector('input, textarea, [contenteditable="true"]', timeout=30000)
         await page.evaluate(DOM_OBSERVER)
         print('[STABLE] DOM observer and WS listener active.')
 
