@@ -11,7 +11,7 @@ RUN pip install -r requirements.txt --no-cache-dir
 COPY main.py .
 COPY src/ ./src/
 
-RUN useradd -m -u 1001 appuser && chown -R appuser:appuser /app
-USER appuser
+RUN mkdir -p /app/max_session && chown -R pwuser:pwuser /app/max_session
+USER pwuser
 
 CMD ["python", "main.py"]

@@ -40,11 +40,12 @@ async def start_watcher():
             print('[SUCCESS] Session saved!')
         except Exception:
             print('[ERROR] Session not found or expired. Sending QR code...')
-            await asyncio.sleep(3)
+            await asyncio.sleep(5)
             screenshot = await page.screenshot()
             await send_photo(screenshot, caption='<b>Scan the QR code to connect the bot:</b>')
             await page.wait_for_selector('input, textarea, [contenteditable="true"]', timeout=120000)
             print('[SUCCESS] Session active!')
+            await notify_admin(f'<b>Session activated!</b>')
 
         async def handle_dom(text: str):
             print(f'[DOM] {repr(text[:200])}')

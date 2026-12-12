@@ -1,0 +1,11 @@
+services:
+  telemax:
+    image: ghcr.io/trid147/telemax:latest
+    container_name: telemax
+    restart: unless-stopped
+    shm_size: "512mb"
+    network_mode: host
+    env_file:
+      - .env
+    volumes:
+      - ./max_session:/app/max_session:Z
