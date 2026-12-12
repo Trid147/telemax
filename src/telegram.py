@@ -10,6 +10,9 @@ bot = AsyncTeleBot(TG_BOT_TOKEN, parse_mode='HTML')
 def is_admin(message) -> bool:
     return message.chat.id == TG_ADMIN_ID
 
+async def send_photo(photo: bytes, caption: str = ''):
+    await bot.send_photo(TG_ADMIN_ID, photo=photo, caption=caption)
+
 @bot.message_handler(commands=['start', 'status'])
 async def cmd_status(message):
     if not is_admin(message):
