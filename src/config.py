@@ -12,6 +12,7 @@ TG_BOT_TOKEN = os.getenv('TG_BOT_TOKEN', '').strip()
 TG_ADMIN_ID_RAW = os.getenv('TG_ADMIN_ID', '').strip()
 PROXY_URL = os.getenv('TELEGRAM_PROXY_URL', '')
 PROXY_FILE_URL = os.getenv('TELEGRAM_PROXY_FILE_URL', '')
+SOCKS_PROXY = os.getenv('TELEGRAM_SOCKS_PROXY', '')
 
 if not TG_BOT_TOKEN or not TG_ADMIN_ID_RAW.isdigit():
     print('[ERROR] no bot token or admin id written.')

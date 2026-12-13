@@ -30,8 +30,11 @@ TG_BOT_TOKEN=ваш_бот_токен
 TG_ADMIN_ID=ваш_телеграм_айди
 
 # опционально: если размещаете на российском VDS, то там без прокси может не сработать
-TELEGRAM_PROXY_URL=https://{домен}/bot{0}/{1}
-TELEGRAM_PROXY_FILE_URL=https://{домен}/file/bot{0}/{1}
+# TELEGRAM_PROXY_URL=https://{домен}/bot{0}/{1}
+# TELEGRAM_PROXY_FILE_URL=https://{домен}/file/bot{0}/{1}
+
+# опционально: можно также использовать socks5 прокси
+# TELEGRAM_SOCKS_PROXY=socks5h://127.0.0.1:9050
 ```
 
 <details>

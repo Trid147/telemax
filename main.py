@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 import asyncio
 from telebot.asyncio_helper import ApiTelegramException
-from src.telegram import notify_admin
-from src.browser import start_watcher
+from src.telegram import poll_commands, notify_admin
+from src.browser import start_watcher, get_screenshot
 
 async def main():
     print('[STABLE] Starting TELEMAX...')
@@ -11,7 +11,7 @@ async def main():
     except ApiTelegramException as e:
         print(f'[ERROR] Telegram api error: {e}')
 
-    await asyncio.gather(start_watcher())
+    await asyncio.gather(start_watcher(), poll_commands(get_screenshot))
 
 if __name__ == '__main__':
     try:
